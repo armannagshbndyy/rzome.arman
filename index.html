@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>آرمان نقشبندی — نمونه‌کار</title>
+  <meta name="description" content="پورتفولیو آرمان نقشبندی — HTML, CSS, JavaScript, React, PHP, Python" />
+  <style>
+    /* ===========================
+       Reset / Base
+       =========================== */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      --radius:14px;
+      --mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--mono);
+      background:linear-gradient(180deg, #071029 0%, #061526 40%, #071028 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:28px;
+    }
+
+    /* ===========================
+       Container & Header
+       =========================== */
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#06b6d4);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-size:22px;
+      color:#fff;
+      box-shadow:0 6px 20px rgba(124,58,237,0.18), inset 0 -6px 18px rgba(0,0,0,0.12);
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),#06b6d4);
+      color:#fff;
+      border:none;
+      box-shadow:0 8px 30px rgba(7,16,33,0.6);
+    }
+
+    /* ===========================
+       Grid of projects
+       =========================== */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(1,1fr);
+      gap:16px;
+    }
+    @media(min-width:640px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(min-width:1000px){ .grid{ grid-template-columns:repeat(3,1fr); } }
+
+    .card{
+      background:linear-gradient(180deg,var(--glass), var(--glass-2));
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:0;
+      overflow:hidden;
+      transition:transform .22s ease, box-shadow .22s ease;
+      display:flex;
+      flex-direction:column;
+      min-height:200px;
+      position:relative;
+    }
+    .card:hover{
+      transform:translateY(-6px) scale(1.01);
+      box-shadow: 0 18px 60px rgba(2,6,23,0.6);
+    }
+
+    .card-media{
+      height:140px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      position:relative;
+    }
+    .card-media img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .card-badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:rgba(0,0,0,0.35);
+      padding:6px 8px;
+      border-radius:8px;
+      font-size:12px;
+      color:var(--muted);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .title{
+      font-weight:700;
+      font-size:15px;
+      margin:0;
+      color:#f8fbff;
+    }
+    .desc{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .languages{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .lang{
+      font-size:12px;
+      padding:6px 8px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.02);
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .card-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:auto;
+    }
+    .links a{
+      text-decoration:none;
+      font-size:13px;
+      color:#cfe9ff;
+      margin-left:10px;
+      background:transparent;
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* ===========================
+       Hover overlay / preview button
+       =========================== */
+    .overlay-btn{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(180deg, rgba(2,6,23,0.0), rgba(2,6,23,0.5));
+      opacity:0;
+      transition:opacity .18s ease;
+      color:#fff;
+      cursor:pointer;
+    }
+    .card:hover .overlay-btn{ opacity:1 }
+
+    .overlay-inner{
+      text-align:center;
+      padding:12px 18px;
+      border-radius:12px;
+      background:linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0.25));
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .overlay-inner .big{ font-size:15px; font-weight:700; }
+    .overlay-inner .small{ font-size:12px; color:var(--muted); margin-top:6px; }
+
+    /* ===========================
+       Modal / Preview
+       =========================== */
+    .modal-root{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      z-index:9999;
+      padding:28px;
+      background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.85));
+    }
+    .modal-root.open{ display:grid; }
+
+    .modal{
+      width:100%;
+      max-width:1100px;
+      background:linear-gradient(180deg,#071326, #031528);
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 40px 120px rgba(2,6,23,0.8);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      min-height:420px;
+      max-height:86vh;
+    }
+    @media(max-width:900px){
+      .modal{ grid-template-columns: 1fr; max-height:90vh; min-height:320px; }
+      .modal .side{ order:2 }
+    }
+
+    .preview-area{
+      background:#061426;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding:12px;
+    }
+    .preview-toolbar{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .preview-frame{
+      flex:1;
+      border:0;
+      background:#fff;
+      min-height:0;
+    }
+    .side{
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    }
+    .side h3{ margin:0 0 8px 0; font-size:18px }
+    .side p{ margin:0; color:var(--muted); font-size:13px }
+
+    .meta{
+      margin-top:12px;
+      display:flex;
+      gap:8px;
+      flex-direction:column;
+    }
+    .meta .row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px;
+      background:rgba(255,255,255,0.01);
+      border-radius:10px;
+    }
+    .meta .row a{
+      color:#dff4ff;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .close-x{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      font-size:15px;
+      cursor:pointer;
+      padding:6px 8px;
+      border-radius:8px;
+    }
+
+    /* ===========================
+       Footer / small notes
+       =========================== */
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      background:rgba(255,255,255,0.02);
+      border-radius:999px;
+      color:var(--muted);
+    }
+
+    /* nice subtle scrollbar for previews */
+    .preview-area::-webkit-scrollbar{ height:8px; width:8px }
+    .preview-area::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,0.04);
+      border-radius:99px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AN</div>
+        <div>
+          <h1>آرمان نقشبندی</h1>
+          <p class="lead">توسعه‌دهنده — HTML • CSS • JavaScript • React • PHP • Python</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="filter-btn">فیلتر: همه</button>
+        <button class="btn primary" id="contact-btn">تماس / همکاری</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2 style="margin:0 0 12px 0;">نمونه‌کارها</h2>
+
+        <div class="grid" id="projects-grid">
+          <!-- کارت‌های پروژه با data-* پر شده -->
+          <!-- نمونه‌کار 1 -->
+          <article class="card" data-id="1"
+                   data-title="وب‌سایت شخصی — HTML/CSS/JS"
+                   data-lang="HTML,CSS,JavaScript"
+                   data-desc="وب‌سایتی کاملاً ریسپانسیو با طراحی شخصی، دارای منوی موبایل و انیمیشن‌های ساده."
+                   data-live="./index1.html"
+                   data-preview="./index1.html">
+            <div class="card-media">
+              <!-- تصویر پیش‌فرض -->
+            
+              <div class="card-badge">HTML • CSS • JS</div>
+            </div>
+            <div class="card-body">
+              <h3 class="title">وب‌سایت شخصی — HTML/CSS/JS</h3>
+              <p class="desc">وب‌سایتی معرفی با طراحی واکنش‌گرا و اسکرول نرم.</p>
+              <div class="languages">
+                <span class="lang">HTML</span>
+                <span class="lang">CSS</span>
+                <span class="lang">JavaScript</span>
+              </div>
+
+              <div class="card-footer">
+                <div class="links">
+                  <a href="./index1.html" target="_blank" rel="noopener noreferrer">مشاهده</a>
+
+                </div>
+                <div style="color:var(--muted); font-size:12px;">2024</div>
+              </div>
+
+              <div class="overlay-btn" tabindex="0" role="button" aria-label="پیش‌نمایش وب‌سایت شخصی">
+                <div class="overlay-inner">
+                  <div class="big">مشاهده</div>
+             
+                </div>
+              </div>
+            </div>
+          </article>
+
+         
+          <!-- نمونه‌کار 3 -->
+          <article class="card" data-id="3"
+                   data-title="بروژه سازمانی"
+                   data-lang="PHP , HTML , CSS , JavaScript"
+                   data-desc="API CRUD با PDO و اصول امنیتی پایه برای اتصال به دیتابیس و مدیریت داده‌ها."
+                   data-live="./index2.html"
+                   data-repo="./index2.html"
+                   data-preview="./index2.html">
+            <div class="card-media">
+
+              <div class="card-badge">PHP , HTML , CSS , JavaScript</div>
+            </div>
+            <div class="card-body">
+              <h3 class="title">بروژه سازمانی</h3>
+              <p class="desc">یک API پایه برای عملیات CRUD با مستندات ساده و نمونه پاسخ‌ها.</p>
+              <div class="languages">
+                <span class="lang">PHP , HTML , CSS , JavaScript</span>
+              </div>
+              <div class="card-footer">
+                <div class="links">
+                  <a href="./index2.html" target="_blank" rel="noopener noreferrer">مشاهده</a>
+
+                </div>
+                <div style="color:var(--muted); font-size:12px;">2023</div>
+              </div>
+              <div class="overlay-btn" tabindex="0" role="button" aria-label="پیش‌نمایش API PHP">
+                <div class="overlay-inner">
+                  <div class="big">مشاهده</div>
+        
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- نمونه‌کار 4 -->
+          <article class="card" data-id="4"
+                   data-title="سایت آموزشی"
+                   data-lang="Python , HTML , CSS"
+                   data-desc="اسکریپت‌های پردازش و تحلیل داده با pandas و خروجی نمودار برای گزارش‌گیری."
+                   data-live="./index3.html"
+                   data-preview="./index3.html">
+            <div class="card-media">
+            
+              <div class="card-badge">Python , HTML , CSS</div>
+            </div>
+            <div class="card-body">
+              <h3 class="title">سایت آموزشی تست</h3>
+              <p class="desc">مجموعه اسکریپت‌ها برای پاکسازی داده، تحلیل و تولید .</p>
+              <div class="languages">
+                <span class="lang">Python</span>
+                <span class="lang">CSS</span>
+                <span class="lang">HTML</span>
+              </div>
+              <div class="card-footer">
+                <div class="links">
+                  <a href="./index3.html" target="_blank" rel="noopener noreferrer">مشاهده</a>
+
+                </div>
+                <div style="color:var(--muted); font-size:12px;">2022</div>
+              </div>
+              <div class="overlay-btn" tabindex="0" role="button" aria-label="پیش‌نمایش پایتون">
+                <div class="overlay-inner">
+                  <div class="big">مشاهده </div>
+                
+                </div>
+              </div>
+            </div>
+          </article>
+
+    
+
+        </div>
+      </section>
+
+      <footer>
+        <div class="badge">آرمان نقشبندی — توسعه‌دهنده وب</div>
+        <div style="color:var(--muted); font-size:13px;">ایمیل: <strong style="color:#dff4ff">armannqshbndy54@gmail.com</strong></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal root (preview) -->
+  <div id="modal-root" class="modal-root" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document" aria-labelledby="preview-title">
+      <div class="preview-area">
+        <div class="preview-toolbar">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button id="back-btn" class="btn" title="بارگذاری مجدد">⟲</button>
+            <div style="color:var(--muted); font-size:13px;" id="preview-url-label">در حال بارگذاری...</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button id="open-live" class="btn">باز کردن در تب جدید</button>
+            <button id="close-modal" class="close-x" aria-label="بستن">✕</button>
+          </div>
+        </div>
+
+        <!-- از iframe برای پیشنمایش لینک‌ها استفاده می‌کنیم؛ اگر سایت مقصد اجازه ندهد، پیام جایگزین نمایش داده می‌شود -->
+        <iframe id="preview-frame" class="preview-frame" srcdoc="<p style='color:#cbd5e1;padding:18px;'>Loading...</p>"></iframe>
+      </div>
+
+      <aside class="side">
+        <h3 id="preview-title">عنوان پروژه</h3>
+        <p id="preview-desc">توضیحات پروژه اینجا نمایش داده می‌شود.</p>
+
+        <div class="meta">
+          <div class="row">
+            <div style="font-size:13px; color:var(--muted)">زبان‌ها</div>
+            <div id="preview-langs" style="font-weight:700; color:#dff4ff"></div>
+          </div>
+          <div class="row">
+            <div style="font-size:13px; color:var(--muted)">آدرس زنده</div>
+            <a id="preview-live" href="#" target="_blank" rel="noopener noreferrer">باز کردن</a>
+          </div>
+          <div class="row">
+            <div style="font-size:13px; color:var(--muted)">مخزن کد</div>
+            <a id="preview-repo" href="#" target="_blank" rel="noopener noreferrer">مشاهده</a>
+          </div>
+          <div style="margin-top:10px; color:var(--muted); font-size:13px;">
+           
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    /* ===========================
+       Script: رفتار کارت‌ها و مودال پیش‌نمایش
+       =========================== */
+
+    // helper
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+    const modalRoot = $('#modal-root');
+    const previewFrame = $('#preview-frame');
+    const previewTitle = $('#preview-title');
+    const previewDesc = $('#preview-desc');
+    const previewLangs = $('#preview-langs');
+    const previewLive = $('#preview-live');
+    const previewRepo = $('#preview-repo');
+    const previewUrlLabel = $('#preview-url-label');
+    const openLiveBtn = $('#open-live');
+    const closeModalBtn = $('#close-modal');
+    const backBtn = $('#back-btn');
+
+    // بارگذاری اولیه کارت‌ها: اضافه کردن event listener به overlay-btn هر کارت
+    function initCards(){
+      const cards = $$('.card');
+      cards.forEach(card => {
+        const overlay = card.querySelector('.overlay-btn');
+        const title = card.getAttribute('data-title') || 'بدون عنوان';
+        const desc = card.getAttribute('data-desc') || '';
+        const langs = card.getAttribute('data-lang') || '';
+        const live = card.getAttribute('data-live') || '#';
+        const repo = card.getAttribute('data-repo') || '#';
+        const preview = card.getAttribute('data-preview') || live;
+
+        // اگر کسی روی کارت یا overlay کلیک کند -> باز کردن مودال
+        overlay.addEventListener('click', () => {
+          openPreview({ title, desc, langs, live, repo, preview });
+        });
+
+        // همچنین کل کارت هم کلیک‌پذیر
+        card.addEventListener('dblclick', () => {
+          openPreview({ title, desc, langs, live, repo, preview });
+        });
+
+        // دسترسی‌پذیری: فشردن Enter روی overlay
+        overlay.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPreview({ title, desc, langs, live, repo, preview });
+          }
+        });
+      });
+    }
+
+    // باز کردن مودال و بارگذاری iframe
+    function openPreview({ title, desc, langs, live, repo, preview }){
+      previewTitle.textContent = title;
+      previewDesc.textContent = desc;
+      previewLangs.textContent = langs;
+      previewLive.href = live;
+      previewRepo.href = repo;
+      previewUrlLabel.textContent = preview;
+
+      // ابتدا یک صفحهٔ بارگذاری نمایش بده
+      previewFrame.srcdoc = '<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#021427;color:#cfe9ff;font-family:system-ui;padding:20px;"><div><h3>در حال بارگذاری پیش‌نمایش...</h3><p style="color:#9fb7cc">اگر نمایش بارگذاری نشد، روی «باز کردن در تب جدید» کلیک کنید.</p></div></div>';
+
+      // تلاش برای قرار دادن آدرس در iframe
+      try {
+        // بعضی سایت‌ها اجازهٔ نمایش در iframe را نمی‌دهند -> ممکن است خطا نشود اما مرورگر بلاک کند؛ بنابراین دکمهٔ باز کردن را آماده می‌کنیم
+        previewFrame.src = preview;
+      } catch (err) {
+        // اگر اروری بود، پیام جایگزین می‌شه
+        previewFrame.srcdoc = '<div style="padding:18px;color:#cbd5e1;">پیش‌نمایش قابل بارگذاری نیست.</div>';
+      }
+
+      // نمایش مودال
+      modalRoot.classList.add('open');
+      modalRoot.setAttribute('aria-hidden','false');
+
+      // ذخیرهٔ آدرس جاری برای دکمه بازگشت
+      lastPreviewURL = preview;
+    }
+
+    // بستن مودال
+    function closePreview(){
+      modalRoot.classList.remove('open');
+      modalRoot.setAttribute('aria-hidden','true');
+      // پاک کردن iframe برای کاهش مصرف حافظه
+      previewFrame.src = 'about:blank';
+      previewFrame.srcdoc = '<p style="color:#cbd5e1;padding:18px;">Loading...</p>';
+    }
+
+    // دکمه‌ها
+    closeModalBtn.addEventListener('click', closePreview);
+    modalRoot.addEventListener('click', (e) => {
+      // اگر کاربر روی بک‌گراند کلیک کرد مودال بسته شود
+      if(e.target === modalRoot) closePreview();
+    });
+
+    openLiveBtn.addEventListener('click', () => {
+      const url = previewLive.href;
+      if(url && url !== '#') window.open(url, '_blank', 'noopener');
+    });
+
+    backBtn.addEventListener('click', () => {
+      // سعی می‌کنیم iframe را دوباره بارگذاری کنیم
+      try {
+        previewFrame.contentWindow.location.reload();
+      } catch (err) {
+        // اگر اجازه نیست، برای کاربر نوتیف بگذاریم (کوتاه)
+        alert('بارگذاری مجدد ممکن نیست؛ از دکمهٔ "باز کردن در تب جدید" استفاده کنید.');
+      }
+    });
+
+    // کلید Esc کل مودال رو ببنده
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modalRoot.classList.contains('open')){
+        closePreview();
+      }
+    });
+
+    // دکمه‌های بالای صفحه
+    $('#contact-btn').addEventListener('click', () => {
+      // می‌تونید این رو به ایمیل یا فرم تماس تغییر بدید
+      window.location.href = 'mailto:armannqshbndy54@gmail.com?subject=درخواست%20همکاری';
+    });
+
+    // فیلتری ساده (نمایش پروژه‌ها بر اساس زبان)
+    $('#filter-btn').addEventListener('click', () => {
+      // چرخش میان حالت‌ها: همه -> HTML -> React -> PHP -> Python -> JS -> همه
+      const modes = ['همه','HTML','React','PHP','Python','JavaScript'];
+      const current = $('#filter-btn').textContent.replace('فیلتر: ','') || 'همه';
+      let idx = modes.indexOf(current);
+      idx = (idx + 1) % modes.length;
+      const next = modes[idx];
+      $('#filter-btn').textContent = 'فیلتر: ' + next;
+
+      // اعمال فیلتر
+      const cards = $$('.card');
+      cards.forEach(c => {
+        const langs = c.getAttribute('data-lang') || '';
+        if(next === 'همه') {
+          c.style.display = '';
+        } else {
+          if(langs.includes(next)) c.style.display = '';
+          else c.style.display = 'none';
+        }
+      });
+    });
+
+    // برخی بهینه‌سازی‌ها: وقتی صفحه بارگذاری شد تنظیمات را اعمال کن
+    let lastPreviewURL = '';
+    window.addEventListener('load', () => {
+      initCards();
+      // علاقه‌مند هستید که اسم و اطلاعات شما جایگزین شوند؟ می‌تونم اینجا ادیت کنم.
+    });
+
+    /* ===========================
+       نکات تکمیلی:
+       - برای گذاشتن تصاویر واقعی، آدرس تصویر را در تگ <img> هر کارت قرار دهید.
+       - برای نمایش صحیح پیش‌نمایش در iframe، سایت مقصد باید اجازه نمایش در iframe را بدهد.
+       - اگر می‌خواهید این صفحه را به یک فایل HTML ساده با پشتیبانی از ارسال فرم تبدیل کنید یا آیکون‌ها/فونت فارسی اضافه کنم، بگید تا اصلاح کنم.
+       =========================== */
+  </script>
+</body>
+</html>
